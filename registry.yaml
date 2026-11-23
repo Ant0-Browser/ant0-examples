@@ -1,0 +1,118 @@
+# Index of the recipes. Each entry points at a folder with its own README.
+# scripts/check_repo.py checks that every folder is listed and every path exists.
+version: 1
+recipes:
+  - id: start-and-connect-playwright
+    title: Start a profile and connect Playwright
+    summary: Start a profile over the local API, attach Playwright over CDP, then stop it.
+    path: 01-start-and-connect-playwright
+    languages: [node, python]
+    tags: [api, playwright, cdp]
+    requires: [ANT0_TOKEN, ANT0_PROFILE_ID]
+    uses:
+      - POST /v1/profiles/{id}/start
+      - POST /v1/profiles/{id}/stop
+
+  - id: puppeteer-over-cdp
+    title: Puppeteer over CDP
+    summary: Drive a started profile with Puppeteer through its browser WebSocket.
+    path: 02-puppeteer-over-cdp
+    languages: [node]
+    tags: [api, puppeteer, cdp]
+    requires: [ANT0_TOKEN, ANT0_PROFILE_ID]
+    uses:
+      - POST /v1/profiles/{id}/start
+      - POST /v1/profiles/{id}/stop
+
+  - id: profile-with-proxy
+    title: Create a profile with a proxy
+    summary: Create a profile with an inline proxy, check the proxy, start the profile.
+    path: 03-profile-with-proxy
+    languages: [node, python]
+    tags: [api, proxy, profiles]
+    requires: [ANT0_TOKEN, ANT0_PROXY_URL]
+    uses:
+      - POST /v1/profiles
+      - POST /v1/proxies/{id}/check
+      - POST /v1/profiles/{id}/start
+      - POST /v1/profiles/{id}/stop
+      - DELETE /v1/profiles/{id}
+      - DELETE /v1/proxies/{id}
+
+  - id: parallel-profiles
+    title: Run several profiles in parallel
+    summary: Start many profiles at once, work in each, stop what you started.
+    path: 04-parallel-profiles
+    languages: [node, python]
+    tags: [api, playwright, parallel]
+    requires: [ANT0_TOKEN, ANT0_PROFILE_IDS]
+    uses:
+      - POST /v1/profiles/{id}/start
+      - POST /v1/profiles/bulk-stop
+
+  - id: cookies-import-export
+    title: Import and export cookies
+    summary: Save a profile's cookies to a file, or load a cookie file into a profile.
+    path: 05-cookies-import-export
+    languages: [node, python]
+    tags: [api, cookies]
+    requires: [ANT0_TOKEN, ANT0_PROFILE_ID]
+    uses:
+      - GET /v1/profiles/{id}/status
+      - GET /v1/profiles/{id}/cookies
+      - POST /v1/profiles/{id}/cookies
+      - POST /v1/profiles/{id}/start
+      - POST /v1/profiles/{id}/stop
+
+  - id: sdk-launch-and-serve
+    title: The SDK, launch() and serve()
+    summary: Start the engine from code with ant0-browser 0.2.2, as a Playwright browser or a CDP endpoint.
+    path: 06-sdk-launch-and-serve
+    languages: [node, python]
+    tags: [sdk, playwright, cdp]
+    requires: [ANT0_BROWSER_BINARY]
+    uses:
+      - ant0-browser launch()
+      - ant0-browser serve()
+
+  - id: mcp-client-config
+    title: MCP client config
+    summary: Config for Claude Desktop, Cursor, VS Code, Claude Code and Windsurf, plus a script that lists the tools.
+    path: 07-mcp-client-config
+    languages: [node]
+    tags: [mcp, config]
+    requires: []
+    uses:
+      - ant0 mcp serve --stdio
+
+  - id: agent-loop-mcp
+    title: A small agent loop over MCP
+    summary: A model drives one profile through the Ant0 MCP tools, with a tool allowlist and a profile guard.
+    path: 08-agent-loop-mcp
+    languages: [node]
+    tags: [mcp, agents]
+    requires: [ANT0_PROFILE_ID, ANTHROPIC_API_KEY, ANTHROPIC_MODEL]
+    uses:
+      - ant0 mcp serve --stdio
+
+  - id: screenshots-and-pdf
+    title: Screenshots and PDFs
+    summary: Save a full-page PNG and an A4 PDF from a headless profile.
+    path: 09-screenshots-and-pdf
+    languages: [node, python]
+    tags: [api, playwright, screenshot, pdf]
+    requires: [ANT0_TOKEN, ANT0_PROFILE_ID]
+    uses:
+      - POST /v1/profiles/{id}/start
+      - POST /v1/profiles/{id}/stop
+
+  - id: stop-running-profiles
+    title: Clean up, stop running profiles
+    summary: List the profiles that are running and stop them, as a dry run first.
+    path: 10-stop-running-profiles
+    languages: [node, python]
+    tags: [api, cleanup]
+    requires: [ANT0_TOKEN]
+    uses:
+      - GET /v1/sessions
+      - POST /v1/profiles/bulk-stop

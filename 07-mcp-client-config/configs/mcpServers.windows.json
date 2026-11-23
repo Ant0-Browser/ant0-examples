@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ant0": {
+      "command": "C:\\Users\\you\\Tools\\ant0-tools\\runtime\\node.exe",
+      "args": [
+        "C:\\Users\\you\\Tools\\ant0-tools\\lib\\ant0-mcp.mjs",
+        "--home",
+        "C:\\Users\\you\\.ant0"
+      ]
+    }
+  }
+}

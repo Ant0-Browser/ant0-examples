@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ant0": {
+      "type": "stdio",
+      "tools": ["*"],
+      "command": "/home/you/Applications/ant0-tools/bin/ant0-mcp",
+      "args": ["--home", "/home/you/.ant0"]
+    }
+  }
+}

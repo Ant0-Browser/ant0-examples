@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ant0": {
+      "command": "/home/you/Applications/ant0-tools/bin/ant0",
+      "args": ["--home", "/home/you/.ant0", "mcp", "serve", "--stdio"]
+    }
+  }
+}

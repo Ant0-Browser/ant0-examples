@@ -1,0 +1,15 @@
+node_modules/
+dist/
+out/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+*.cookies.json
+*.cookies.txt
+cookies.json
+cookies.txt
+.mypy_cache/
+.ruff_cache/

@@ -1,0 +1,22 @@
+{
+  "name": "ant0-example-sdk-launch-and-serve",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx index.ts",
+    "serve": "tsx serve.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "ant0-browser": "0.2.2",
+    "playwright-core": "1.65.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
