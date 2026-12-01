@@ -1,0 +1,15 @@
+{
+  "name": "ant0-examples",
+  "description": "Plugins for working with Ant0, a browser for automation and agents",
+  "owner": {
+    "name": "Ant0",
+    "url": "https://ant0.link"
+  },
+  "plugins": [
+    {
+      "name": "ant0",
+      "source": "./claude-code-plugin",
+      "description": "Drive Ant0 browser profiles from Claude Code through the Ant0 MCP tools, with a skill for using them well"
+    }
+  ]
+}

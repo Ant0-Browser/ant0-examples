@@ -60,6 +60,11 @@ Recipe 01 is the same flow with error handling and a stop at the end.
 | 08 | [A small agent loop over MCP](08-agent-loop-mcp) | Node |
 | 09 | [Screenshots and PDFs](09-screenshots-and-pdf) | Node, Python |
 | 10 | [Clean up: stop running profiles](10-stop-running-profiles) | Node, Python |
+| 11 | [The Claude Agent SDK with Ant0](11-claude-agent-sdk) | Node |
+| 12 | [The OpenAI Agents SDK with Ant0](12-openai-agents-sdk) | Python |
+
+There is also a [Claude Code plugin](claude-code-plugin) that adds the Ant0 MCP server and a skill. Install
+it with `/plugin marketplace add Ant0-Browser/ant0-examples`, then `/plugin install ant0@ant0-examples`.
 
 [`registry.yaml`](registry.yaml) lists the same recipes with the variables and API routes each one
 uses.

@@ -116,3 +116,23 @@ recipes:
     uses:
       - GET /v1/sessions
       - POST /v1/profiles/bulk-stop
+
+  - id: claude-agent-sdk
+    title: The Claude Agent SDK with Ant0
+    summary: A Claude agent drives one profile through the Ant0 MCP tools, with a --check mode that needs no key.
+    path: 11-claude-agent-sdk
+    languages: [node]
+    tags: [mcp, agents, claude]
+    requires: [ANT0_PROFILE_ID, ANTHROPIC_API_KEY]
+    uses:
+      - ant0 mcp serve --stdio
+
+  - id: openai-agents-sdk
+    title: The OpenAI Agents SDK with Ant0
+    summary: An OpenAI agent drives one profile through the Ant0 MCP tools with MCPServerStdio, with a --check mode that needs no key.
+    path: 12-openai-agents-sdk
+    languages: [python]
+    tags: [mcp, agents, openai]
+    requires: [ANT0_PROFILE_ID, OPENAI_API_KEY]
+    uses:
+      - ant0 mcp serve --stdio
