@@ -1,0 +1,14 @@
+{
+  "name": "ant0",
+  "displayName": "Ant0 Browser",
+  "version": "0.1.0",
+  "description": "Drive Ant0 browser profiles from Claude Code: the Ant0 MCP server over stdio, plus a skill for using the tools well",
+  "author": {
+    "name": "Ant0",
+    "url": "https://ant0.link"
+  },
+  "homepage": "https://docs.ant0.link",
+  "repository": "https://github.com/Ant0-Browser/ant0-examples",
+  "license": "MIT-0",
+  "keywords": ["browser", "automation", "mcp", "agents"]
+}

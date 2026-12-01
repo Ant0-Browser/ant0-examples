@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ant0": {
+      "command": "ant0",
+      "args": ["mcp", "serve", "--stdio"]
+    }
+  }
+}
