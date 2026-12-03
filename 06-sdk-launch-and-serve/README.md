@@ -61,5 +61,8 @@ The port changes on every run.
   temporary profile. Call it yourself, because the SDK installs no signal handlers.
 - Both run headless by default. For a visible window pass `headless: false` to `serve()`, or use the
   usual Playwright launch options with `launch()`.
+- Running as root (for example in a container): the engine refuses to start with its sandbox on, so
+  `serve()` fails. Run as a normal user, or pass `chromiumSandbox: false` (Python
+  `chromium_sandbox=False`) and accept that the browser then runs without that protection.
 - These calls start their own engine. They do not use the profiles in your app. For saved
   profiles, use the local API (recipes 01 to 05).
