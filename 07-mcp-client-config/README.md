@@ -11,7 +11,9 @@ launcher, or install the `.mcpb` bundle in a client that supports MCP Bundles.
   to a folder you keep. The configs below assume `/home/you/Applications/ant0-tools` on Linux and
   `C:\Users\you\Tools\ant0-tools` on Windows. Replace `you` and the paths with your own absolute
   paths. JSON does not expand `~` or environment variables.
-- Your Ant0 data folder for `--home`, usually `.ant0` in your home folder.
+- Your Ant0 data folder for `--home`: `~/.local/share/ant0` on Linux (or `$XDG_DATA_HOME/ant0` if you set
+  `XDG_DATA_HOME`) and `%LOCALAPPDATA%\Ant0` on Windows, for example `C:\Users\you\AppData\Local\Ant0`.
+  Installs from before September 2026 may still use `.ant0` in your home folder.
 
 ## Pick a config
 
@@ -32,7 +34,7 @@ client that starts programs without a command shell may not be able to run a `.c
 | Claude Desktop | Edit its config file from Settings, Developer, or install the `.mcpb` bundle (below). Use the `mcpServers` files. |
 | Cursor | `~/.cursor/mcp.json`, or `.cursor/mcp.json` in a project. Use the `mcpServers` files. |
 | VS Code | For new setups, a `.mcp.json` at the workspace root, or `~/.copilot/mcp-config.json` for all workspaces. Guided setup in VS Code offers the workspace `.mcp.json` only when the setting `chat.mcp.workspaceRootConfig.enabled` is on. Both are keyed `mcpServers`: use the `copilot` files. The command palette entry "MCP: Add Server" can create the user file. `.vscode/mcp.json` with a `servers` key is the deprecated Local harness format, which ends in February 2027, so do not use it for new setups. |
-| Claude Code | `claude mcp add ant0 -- /home/you/Applications/ant0-tools/bin/ant0-mcp --home /home/you/.ant0`, or a `.mcp.json` file in the project with the `mcpServers` content. |
+| Claude Code | `claude mcp add ant0 -- /home/you/Applications/ant0-tools/bin/ant0-mcp --home /home/you/.local/share/ant0`, or a `.mcp.json` file in the project with the `mcpServers` content. |
 | Windsurf (now Devin Desktop) | `~/.config/devin/mcp_config.json` for the user, or `.devin/mcp_config.json` in a project. Use the `mcpServers` files. The documented paths are for Linux and macOS. The [Devin MCP page](https://docs.devin.ai/desktop/cascade/mcp) does not give a Windows path, so check the app's own MCP settings for where it reads the file on Windows. The old `~/.codeium/windsurf/mcp_config.json` is still imported. |
 | Others | Anything that can start a stdio server: set the command to the launcher and the arguments to `--home <your data folder>`. |
 
